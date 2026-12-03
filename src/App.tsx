@@ -400,19 +400,23 @@ function PersonalNotes() {
       <ul className="note-list">
         <li>
           <span className="plus" aria-hidden="true">+</span>
-          <span>I DJ and produce as RISH</span>
+          <span>Music: I produce as RISH</span>
         </li>
         <li>
           <span className="plus" aria-hidden="true">+</span>
-          <span>Captain of the UTD Raftaar Bollywood Fusion Collegiate Dance team</span>
+          <span>Dance: Captain of the UTD Raftaar Bollywood Fusion Collegiate Dance team</span>
         </li>
         <li>
           <span className="plus" aria-hidden="true">+</span>
-          <span>Member of ACM and the Artificial Intelligence Society at UT Dallas</span>
+          <span>
+            Currently reading: <em>The Picture of Dorian Gray</em>
+          </span>
         </li>
         <li>
           <span className="plus" aria-hidden="true">+</span>
-          <span>Coursework in generative AI, agentic AI, and LLM fine-tuning with audio</span>
+          <span>
+            Latest in my personal knowledge base: audio agents and AI tools for music producers
+          </span>
         </li>
       </ul>
     </article>
