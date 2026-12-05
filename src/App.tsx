@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { contact, PLAYER_TONE, PLAYER_TONES, projects, type Project } from './data/projects';
 import Pattern from './Pattern';
 import CymaticDisc from './ascii/CymaticDisc';
-import RootSpectrum from './ascii/RootSpectrum';
 import { experience, personalPhotos, records, skills, type CrateRecord, type RecordId } from './data/records';
 
 /* ---------- text ---------- */
@@ -248,7 +247,7 @@ function Player({
           <img
             className="player-art"
             src="/assets/cd-player.webp"
-            alt="Line-drawn green CD player"
+            alt="Minimal bone-white CD player with an orange button"
             fetchPriority="high"
             style={{ filter: tone.filter }}
           />
@@ -282,7 +281,6 @@ function Player({
         </button>
       </div>
 
-      <RootSpectrum key={discKey} id={discKey} playing={playing} />
     </div>
   );
 }

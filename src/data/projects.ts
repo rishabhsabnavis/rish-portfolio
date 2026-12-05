@@ -131,6 +131,8 @@ export const contact: {
 };
 
 export const PLAYER_TONES = {
+  /** Untinted: the bone player art shows its own colors. */
+  Bone: { filter: 'none', ring: '#16341f' },
   Forest: { filter: 'saturate(1.6) brightness(0.82) contrast(1.25)', ring: '#16341f' },
   Leaf: { filter: 'saturate(1.1) contrast(1.05)', ring: '#2b7a3a' },
   Moss: {
@@ -140,4 +142,4 @@ export const PLAYER_TONES = {
   Ink: { filter: 'grayscale(1) brightness(0.7) contrast(1.6)', ring: '#0e2a14' },
 } as const;
 
-export const PLAYER_TONE: keyof typeof PLAYER_TONES = 'Forest';
+export const PLAYER_TONE: keyof typeof PLAYER_TONES = 'Bone';
