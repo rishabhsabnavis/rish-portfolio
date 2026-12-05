@@ -585,6 +585,14 @@ button:focus-visible {
   box-shadow: 0 0 0 3px var(--ring), 0 16px 34px rgba(22, 52, 31, 0.35);
   animation: spin 4.8s linear infinite;
 }
+.spinner--cd {
+  /* the CD has its own clear rim and hub, so no ring, clamp or spindle */
+  box-shadow: 0 16px 34px rgba(22, 52, 31, 0.3);
+}
+.spinner--cd .clamp,
+.spinner--cd .spindle {
+  display: none;
+}
 .spinner.paused {
   animation-play-state: paused;
 }
@@ -1131,6 +1139,10 @@ button:focus-visible {
 }
 .ascii-disc.is-on {
   opacity: 1;
+}
+/* over the CD the pattern is a faint ink layer so the marker stays readable */
+.ascii-disc.is-overlay.is-on {
+  opacity: 0.8;
 }
 
 /* ---------- personal booklet (photos + captions) ---------- */

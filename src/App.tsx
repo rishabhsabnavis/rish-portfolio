@@ -52,28 +52,8 @@ const tone = PLAYER_TONES[PLAYER_TONE];
 
 /* ---------- discs ---------- */
 
-function DiscArt({ project, eager, small }: { project: Project; eager?: boolean; small?: boolean }) {
-  const [failed, setFailed] = useState(false);
-  if (failed) {
-    return (
-      <span className="disc-fallback" aria-hidden="true">
-        {project.num}
-      </span>
-    );
-  }
-  return (
-    <img
-      className="disc-img"
-      src={small ? project.img.replace(/\.webp$/, '-sm.webp') : project.img}
-      alt=""
-      width={small ? 132 : 800}
-      height={small ? 132 : 800}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-      onError={() => setFailed(true)}
-    />
-  );
-}
+/** Every disc on the player is the same marker-labelled burned CD for now. */
+const CD_ART = '/assets/discs/cd-rish.webp';
 
 function Vinyl({ record }: { record: CrateRecord }) {
   return (
@@ -254,7 +234,7 @@ function Player({
           <div className="disc-slot">
             <div key={discKey} className="disc-in">
               <div
-                className={playing ? 'spinner' : 'spinner paused'}
+                className={playing ? 'spinner spinner--cd' : 'spinner spinner--cd paused'}
                 style={{ '--ring': tone.ring } as React.CSSProperties}
               >
                 {disc}
@@ -565,8 +545,8 @@ function RecordView({
           discKey={project ? project.id : record.id}
           disc={
             <>
-              {project ? <DiscArt project={project} eager /> : <Vinyl record={record} />}
-              <CymaticDisc id={project ? project.id : record.id} playing={playing} />
+              <img className="disc-img" src={CD_ART} alt="" width={800} height={800} decoding="async" />
+              <CymaticDisc id={project ? project.id : record.id} playing={playing} overlay />
             </>
           }
           readout={
