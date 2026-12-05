@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { contact, PLAYER_TONE, PLAYER_TONES, projects, type Project } from './data/projects';
 import Pattern from './Pattern';
-import { experience, records, skills, type CrateRecord, type RecordId } from './data/records';
+import CymaticDisc from './ascii/CymaticDisc';
+import RootSpectrum from './ascii/RootSpectrum';
+import { experience, personalPhotos, records, skills, type CrateRecord, type RecordId } from './data/records';
 
 /* ---------- text ---------- */
 
@@ -279,6 +281,8 @@ function Player({
           <EjectIcon />
         </button>
       </div>
+
+      <RootSpectrum key={discKey} id={discKey} playing={playing} />
     </div>
   );
 }
@@ -419,6 +423,14 @@ function PersonalNotes() {
           </span>
         </li>
       </ul>
+      <div className="booklet">
+        {personalPhotos.map((ph) => (
+          <figure key={ph.src} className="booklet-photo">
+            <img src={ph.src} alt={ph.alt} width={ph.width} height={ph.height} loading="lazy" decoding="async" />
+            <figcaption>{ph.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
     </article>
   );
 }
@@ -427,6 +439,14 @@ function ContactNotes() {
   return (
     <article className="notes-article fade-in" aria-labelledby="track-title">
       <h2 id="track-title" className="track-title">Contact</h2>
+      <img
+        className="portrait"
+        src="/assets/portrait.webp"
+        alt="Rishabh Sabnavis in a dark suit and blue tie, smiling"
+        width={800}
+        height={1000}
+        decoding="async"
+      />
       <p className="blurb">
         I&apos;m looking for new grad software and AI engineering roles. Email is the fastest way
         to reach me.
@@ -464,7 +484,7 @@ function Rack({ loadedId, onPick }: { loadedId: string | null; onPick: (id: stri
         </span>
       </div>
       <div className="rack-grid">
-        {projects.map((p, i) => {
+        {projects.map((p) => {
           const loaded = p.id === loadedId;
           return (
             <button
@@ -481,7 +501,7 @@ function Rack({ loadedId, onPick }: { loadedId: string | null; onPick: (id: stri
                 </span>
               ) : (
                 <span className="rack-disc">
-                  <DiscArt project={p} eager={i < 6} small />
+                  <CymaticDisc id={p.id} playing={false} still />
                   <span className="rack-sheen" />
                   <span className="rack-hole" />
                 </span>
@@ -545,7 +565,12 @@ function RecordView({
       <section id="work" className="work" aria-label={record.title}>
         <Player
           discKey={project ? project.id : record.id}
-          disc={project ? <DiscArt project={project} eager /> : <Vinyl record={record} />}
+          disc={
+            <>
+              {project ? <DiscArt project={project} eager /> : <Vinyl record={record} />}
+              <CymaticDisc id={project ? project.id : record.id} playing={playing} />
+            </>
+          }
           readout={
             project
               ? `${project.num}  ${project.title.toUpperCase()}`

@@ -15,10 +15,10 @@ export type CrateRecord = {
 
 /** Front of the crate first. */
 export const records: CrateRecord[] = [
-  { id: 'projects', title: 'Projects', label: '#1f6b2e' },
-  { id: 'experience', title: 'Experience', label: '#c9d9a3' },
-  { id: 'personal', title: 'Personal', label: '#e7ecd8' },
-  { id: 'contact', title: 'Contact', label: '#a8e6a0' },
+  { id: 'projects', title: 'Projects', label: '#b8e04b' },
+  { id: 'experience', title: 'Experience', label: '#b8e04b' },
+  { id: 'personal', title: 'Personal', label: '#b8e04b' },
+  { id: 'contact', title: 'Contact', label: '#b8e04b' },
 ];
 
 export type Role = {
@@ -62,4 +62,44 @@ export const skills = [
   'Python', 'TypeScript', 'Java', 'C++', 'SQL', 'Swift',
   'React', 'FastAPI', 'Next.js', 'PyTorch', 'LangGraph',
   'Docker', 'AWS', 'PostgreSQL', 'Twilio', 'LiveKit',
+];
+
+/** Photos for the Personal record's booklet. Images live in public/assets/personal/. */
+export type Photo = {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
+export const personalPhotos: Photo[] = [
+  {
+    src: '/assets/personal/raftaar-nationals.webp',
+    alt: 'The Raftaar team in teal scrubs crowded around a trophy and a purple flag on stage',
+    caption: 'Winning Nationals with Raftaar',
+    width: 1024,
+    height: 768,
+  },
+  {
+    src: '/assets/personal/santa-monica.webp',
+    alt: 'Rishabh at night in front of the neon Pier Burger sign on the Santa Monica Pier',
+    caption: 'Santa Monica, California: my favorite place in the world',
+    width: 480,
+    height: 360,
+  },
+  {
+    src: '/assets/personal/performing.webp',
+    alt: 'Rishabh mid-kick on stage with the dance team in vests and ties, a Charlie Chaplin silhouette on the screen behind them',
+    caption: 'Performing on stage',
+    width: 1086,
+    height: 724,
+  },
+  {
+    src: '/assets/personal/djing.webp',
+    alt: 'Rishabh DJing on a controller and laptop at a small table, lit by a purple wall light',
+    caption: "DJ'ing",
+    width: 928,
+    height: 696,
+  },
 ];

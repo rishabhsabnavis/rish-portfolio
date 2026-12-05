@@ -131,7 +131,7 @@ export const contact: {
 };
 
 export const PLAYER_TONES = {
-  Forest: { filter: 'saturate(1.6) brightness(0.82) contrast(1.25)', ring: '#12501f' },
+  Forest: { filter: 'saturate(1.6) brightness(0.82) contrast(1.25)', ring: '#16341f' },
   Leaf: { filter: 'saturate(1.1) contrast(1.05)', ring: '#2b7a3a' },
   Moss: {
     filter: 'sepia(0.35) hue-rotate(25deg) saturate(1.3) brightness(0.9) contrast(1.15)',

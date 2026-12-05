@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
  * delay so the cursor leaves a soft trail.
  */
 
-const RGB = '31, 107, 46';
+const RGB = '47, 122, 68'; // #2F7A44
 const BASE_ALPHA = 0.2;
 const HOVER_ALPHA = 0.95; // at full intensity
 const ARM = 4; // half-length of each plus arm at rest, px
