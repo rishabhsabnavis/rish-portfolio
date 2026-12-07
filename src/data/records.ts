@@ -1,7 +1,7 @@
 /**
  * The records in the crate on the landing page. Each one is a section of the
  * site: pull it from the crate and its disc goes on the player.
- * Content here comes from the resume (~/Desktop/important/Rishabh_Sabnavis_Resume.pdf).
+ * Content here comes from the resume.
  */
 
 export type RecordId = 'projects' | 'experience' | 'personal' | 'contact';
@@ -98,7 +98,7 @@ export const personalPhotos: Photo[] = [
   {
     src: '/assets/personal/djing.webp',
     alt: 'Rishabh DJing on a controller and laptop at a small table, lit by a purple wall light',
-    caption: "DJ'ing",
+    caption: 'DJing',
     width: 928,
     height: 696,
   },

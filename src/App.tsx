@@ -29,7 +29,13 @@ function parseHash(hash: string): Route | undefined {
   // Old project links ('#/bookr') still work. Plain anchors ('#top') are ignored.
   if (hash === '' || hash === '#' || hash === '#/') return CRATE;
   if (!hash.startsWith('#/')) return undefined;
-  const [first, second] = decodeURIComponent(hash.slice(2)).split('/');
+  let path: string;
+  try {
+    path = decodeURIComponent(hash.slice(2));
+  } catch {
+    return CRATE; // malformed escape, e.g. '#/%'
+  }
+  const [first, second] = path.split('/');
   if (records.some((r) => r.id === first)) {
     const projectId =
       first === 'projects' && projects.some((p) => p.id === second) ? second : null;
@@ -195,7 +201,13 @@ function Crate({ onPull }: { onPull: (id: RecordId) => void }) {
 function Landing({ onPull }: { onPull: (id: RecordId) => void }) {
   return (
     <main className="landing">
-      <h1 className="visually-hidden">Rishabh Sabnavis, software and AI engineer</h1>
+      <div className="intro">
+        <h1 id="landing-title" className="intro-name" tabIndex={-1}>Rishabh Sabnavis</h1>
+        <p className="intro-line">
+          Software and AI engineer. CS at UT Dallas, graduating May 2027.{' '}
+          <strong>Pick a record.</strong>
+        </p>
+      </div>
       <Crate onPull={onPull} />
     </main>
   );
@@ -210,7 +222,6 @@ function Player({
   playing,
   onToggle,
   onEject,
-  boxRef,
 }: {
   discKey: string;
   disc: ReactNode;
@@ -218,12 +229,11 @@ function Player({
   playing: boolean;
   onToggle: () => void;
   onEject: () => void;
-  boxRef: React.RefObject<HTMLDivElement>;
 }) {
   return (
     <div className="player">
       <div className="glass player-card">
-        <div className="player-crop" ref={boxRef}>
+        <div className="player-crop">
           <img
             className="player-art"
             src="/assets/cd-player.webp"
@@ -276,7 +286,7 @@ function ProjectNotes({ project, onBack }: { project: Project; onBack: () => voi
       <span className="label">
         TRACK {project.num} / {project.kind}
       </span>
-      <h2 id="track-title" className="track-title">
+      <h2 id="track-title" className="track-title" tabIndex={-1}>
         {project.title}
       </h2>
       {project.status && (
@@ -299,7 +309,7 @@ function ProjectNotes({ project, onBack }: { project: Project; onBack: () => voi
           <li key={s} className="chip">{s}</li>
         ))}
       </ul>
-      {(project.links?.github || project.links?.demo) && (
+      {project.links && (
         <div className="track-links">
           {project.links.github && (
             <a href={project.links.github} target="_blank" rel="noreferrer">
@@ -311,6 +321,11 @@ function ProjectNotes({ project, onBack }: { project: Project; onBack: () => voi
               DEMO <span className="visually-hidden">of {project.title}</span>
             </a>
           )}
+          {project.links.devpost && (
+            <a href={project.links.devpost} target="_blank" rel="noreferrer">
+              DEVPOST <span className="visually-hidden">page for {project.title}</span>
+            </a>
+          )}
         </div>
       )}
     </article>
@@ -320,9 +335,9 @@ function ProjectNotes({ project, onBack }: { project: Project; onBack: () => voi
 function Tracklist({ onPick }: { onPick: (id: string) => void }) {
   return (
     <article className="notes-article fade-in" aria-labelledby="track-title">
-      <h2 id="track-title" className="track-title">Projects</h2>
+      <h2 id="track-title" className="track-title" tabIndex={-1}>Projects</h2>
       <p className="blurb">
-        Voice agents, speech middleware, an iOS app and an audio classifier. Pick a track
+        Voice agents, speech middleware, context compression and an iOS app. Pick a track
         to put its disc on.
       </p>
       <ol className="tracklist">
@@ -343,7 +358,7 @@ function Tracklist({ onPick }: { onPick: (id: string) => void }) {
 function ExperienceNotes() {
   return (
     <article className="notes-article fade-in" aria-labelledby="track-title">
-      <h2 id="track-title" className="track-title">Experience</h2>
+      <h2 id="track-title" className="track-title" tabIndex={-1}>Experience</h2>
       <div className="roles">
         {experience.map((r) => (
           <section key={r.org} className="role">
@@ -374,7 +389,7 @@ function ExperienceNotes() {
 function PersonalNotes() {
   return (
     <article className="notes-article fade-in" aria-labelledby="track-title">
-      <h2 id="track-title" className="track-title">Personal</h2>
+      <h2 id="track-title" className="track-title" tabIndex={-1}>Personal</h2>
       <p className="blurb">
         I&apos;m a senior in Computer Science at UT Dallas, specializing in AI/ML and graduating
         May 2027.
@@ -416,7 +431,7 @@ function PersonalNotes() {
 function ContactNotes() {
   return (
     <article className="notes-article fade-in" aria-labelledby="track-title">
-      <h2 id="track-title" className="track-title">Contact</h2>
+      <h2 id="track-title" className="track-title" tabIndex={-1}>Contact</h2>
       <img
         className="portrait"
         src="/assets/portrait.webp"
@@ -506,21 +521,27 @@ function RecordView({
   go: (r: Route) => void;
 }) {
   const [playing, setPlaying] = useState(true);
-  const playerRef = useRef<HTMLDivElement>(null);
+  const workRef = useRef<HTMLElement>(null);
+  const scrollPending = useRef(false);
   const record = records.find((r) => r.id === route.record)!;
   const project = projects.find((p) => p.id === route.projectId);
 
   const pickProject = (id: string) => {
+    scrollPending.current = true;
     go({ record: 'projects', projectId: id === route.projectId ? null : id });
     setPlaying(true);
-    const el = playerRef.current;
-    if (el) {
-      const r = el.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > window.innerHeight) {
-        el.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-      }
-    }
   };
+
+  // Jump only once the new notes are in the page, and not smoothly: Safari can drop
+  // a smooth scroll when the page height changes.
+  useEffect(() => {
+    if (!scrollPending.current) return;
+    scrollPending.current = false;
+    const el = workRef.current;
+    if (el && el.getBoundingClientRect().top < 0) {
+      el.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }, [route.projectId]);
 
   let notes: ReactNode;
   if (record.id === 'projects') {
@@ -540,7 +561,7 @@ function RecordView({
           Back to the crate
         </button>
       </div>
-      <section id="work" className="work" aria-label={record.title}>
+      <section id="work" ref={workRef} className="work" aria-label={record.title}>
         <Player
           discKey={project ? project.id : record.id}
           disc={
@@ -557,7 +578,6 @@ function RecordView({
           playing={playing}
           onToggle={() => setPlaying((p) => !p)}
           onEject={() => go(CRATE)}
-          boxRef={playerRef}
         />
         <div className="glass panel notes">{notes}</div>
       </section>
@@ -600,9 +620,11 @@ export default function App() {
 
   const routeRef = useRef(route);
   routeRef.current = route;
+  const focusPending = useRef(false);
 
   const go = useCallback((next: Route) => {
-    if (routeRef.current.record !== next.record) window.scrollTo({ top: 0, behavior: 'auto' });
+    if (routeRef.current.record !== next.record) window.scrollTo({ top: 0, behavior: 'instant' });
+    focusPending.current = true;
     setRoute(next);
     const rec = records.find((r) => r.id === next.record);
     const proj = projects.find((p) => p.id === next.projectId);
@@ -620,6 +642,15 @@ export default function App() {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+
+  // The button that was pressed is usually gone after a move, so hand focus to the new heading.
+  useEffect(() => {
+    if (!focusPending.current) return;
+    focusPending.current = false;
+    document
+      .getElementById(route.record ? 'track-title' : 'landing-title')
+      ?.focus({ preventScroll: true });
+  }, [route]);
 
   const project = projects.find((p) => p.id === route.projectId);
 

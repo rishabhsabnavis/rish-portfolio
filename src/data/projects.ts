@@ -7,7 +7,7 @@ export type Project = {
   blurb: string;
   notes: string[];
   stack: string[];
-  links?: { github?: string; demo?: string };
+  links?: { github?: string; demo?: string; devpost?: string };
   /** Shown as a pill under the title, e.g. release state. */
   status?: string;
 };
@@ -26,9 +26,9 @@ const base: ProjectInput[] = [
     notes: [
       'Extracts **pitch, energy and speaking rate** and maps prosody to emotion',
       'Injects that context into the **LLM system prompt** on every turn',
-      'Drop-in **SDK** built for **LiveKit** and **Vapi**, packaged for **PyPI**',
+      'Drop-in **SDK** built for **LiveKit** and **Vapi**',
     ],
-    stack: ['Python', 'LiveKit', 'Vapi', 'PyPI'],
+    stack: ['Python', 'LiveKit', 'Vapi'],
     links: { github: 'https://github.com/rishabhsabnavis/emolog' },
   },
   {
@@ -65,7 +65,7 @@ const base: ProjectInput[] = [
     stack: ['Python', 'FastAPI', 'NVIDIA Nemotron', 'ElevenLabs', 'Next.js', 'TypeScript', 'Docker', 'Railway'],
     links: {
       github: 'https://github.com/rishabhsabnavis/neighborly',
-      demo: 'https://neighborly-ecru-two.vercel.app',
+      devpost: 'https://devpost.com/software/neighborly-p5zh8b',
     },
   },
   {
@@ -94,21 +94,6 @@ const base: ProjectInput[] = [
     notes: ['Sits between an **AI agent** and its **model**', '**Compresses context** before it is sent'],
     stack: ['Python', 'LLM agents'],
     links: { github: 'https://github.com/rishabhsabnavis/ClipToken' },
-  },
-  {
-    id: 'noise',
-    art: '06',
-    kind: 'AUDIO ML',
-    title: 'Urban Noise Classifier',
-    blurb:
-      'Classifies urban noise pollution from raw audio, with a web front end to explore it.',
-    notes: [
-      '**Wav2Vec2** audio representations',
-      'Models in **TensorFlow** and **PyTorch**',
-      '**React** front end deployed on **AWS**',
-    ],
-    stack: ['Wav2Vec2', 'TensorFlow', 'PyTorch', 'React', 'AWS'],
-    links: { github: 'https://github.com/rishabhsabnavis/noiseapp' },
   },
 ];
 
