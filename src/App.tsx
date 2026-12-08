@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { contact, PLAYER_TONE, PLAYER_TONES, projects, type Project } from './data/projects';
 import Pattern from './Pattern';
-import { experience, personalPhotos, records, skills, type CrateRecord, type RecordId } from './data/records';
+import { education, experience, personalPhotos, records, skills, type CrateRecord, type RecordId } from './data/records';
 
 /* ---------- text ---------- */
 
@@ -21,7 +21,7 @@ function Rich({ text }: { text: string }) {
 type Route = { record: RecordId | null; projectId: string | null };
 
 const CRATE: Route = { record: null, projectId: null };
-const PULL_MS = 1050;
+const PULL_MS = 680;
 
 function parseHash(hash: string): Route | undefined {
   // '#/' -> crate, '#/projects/bookr' -> that project, '#/experience' -> that record.
@@ -90,6 +90,24 @@ function EjectIcon() {
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
       <polygon points="12,5 20,14 4,14" />
       <line x1="4" y1="19" x2="20" y2="19" />
+    </svg>
+  );
+}
+
+function PrevIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+      <line x1="6" y1="5" x2="6" y2="19" />
+      <polygon points="18,5 9,12 18,19" />
+    </svg>
+  );
+}
+
+function NextIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+      <polygon points="6,5 15,12 6,19" />
+      <line x1="18" y1="5" x2="18" y2="19" />
     </svg>
   );
 }
@@ -198,16 +216,37 @@ function Crate({ onPull }: { onPull: (id: RecordId) => void }) {
 }
 
 function Landing({ onPull }: { onPull: (id: RecordId) => void }) {
+  const quickLinks = [
+    contact.resume && { href: contact.resume, label: 'RESUME', external: true },
+    contact.github && { href: contact.github, label: 'GITHUB', external: true },
+    contact.linkedin && { href: contact.linkedin, label: 'LINKEDIN', external: true },
+    contact.email && { href: `mailto:${contact.email}`, label: 'EMAIL', external: false },
+  ].filter(Boolean) as { href: string; label: string; external: boolean }[];
+
   return (
     <main className="landing">
       <div className="intro">
         <h1 id="landing-title" className="intro-name" tabIndex={-1}>Rishabh Sabnavis</h1>
         <p className="intro-line">
-          Software and AI engineer. CS at UT Dallas, graduating May 2027.{' '}
+          Software and AI engineer. CS at UT Dallas, seeking May 2027 new grad roles.{' '}
           <strong>Pick a record.</strong>
         </p>
       </div>
       <Crate onPull={onPull} />
+      {quickLinks.length > 0 && (
+        <nav className="landing-links" aria-label="Quick links">
+          {quickLinks.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              target={l.external ? '_blank' : undefined}
+              rel={l.external ? 'noreferrer' : undefined}
+            >
+              {l.label}
+            </a>
+          ))}
+        </nav>
+      )}
     </main>
   );
 }
@@ -221,6 +260,10 @@ function Player({
   playing,
   onToggle,
   onEject,
+  onPrev,
+  onNext,
+  prevLabel,
+  nextLabel,
 }: {
   discKey: string;
   disc: ReactNode;
@@ -228,7 +271,12 @@ function Player({
   playing: boolean;
   onToggle: () => void;
   onEject: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
+  prevLabel?: string;
+  nextLabel?: string;
 }) {
+  const hasTrackNav = Boolean(onPrev && onNext);
   return (
     <div className="player">
       <div className="glass player-card">
@@ -257,14 +305,39 @@ function Player({
         </div>
       </div>
 
-      <div className="readout">
+      <div className={hasTrackNav ? 'readout readout--deck' : 'readout'}>
         <div className="lcd">
           <span className="lcd-main">{readout}</span>
           <span className="lcd-status">{playing ? 'PLAY' : 'PAUSE'}</span>
         </div>
-        <button type="button" className="ctrl" onClick={onToggle} aria-label={playing ? 'Pause' : 'Play'}>
+        {hasTrackNav && (
+          <button
+            type="button"
+            className="ctrl"
+            onClick={onPrev}
+            aria-label={prevLabel ?? 'Previous project'}
+          >
+            <PrevIcon />
+          </button>
+        )}
+        <button
+          type="button"
+          className="ctrl ctrl--play"
+          onClick={onToggle}
+          aria-label={playing ? 'Pause' : 'Play'}
+        >
           {playing ? <PauseIcon /> : <PlayIcon />}
         </button>
+        {hasTrackNav && (
+          <button
+            type="button"
+            className="ctrl"
+            onClick={onNext}
+            aria-label={nextLabel ?? 'Next project'}
+          >
+            <NextIcon />
+          </button>
+        )}
         <button type="button" className="ctrl" onClick={onEject} aria-label="Eject and go back to the crate">
           <EjectIcon />
         </button>
@@ -357,7 +430,14 @@ function Tracklist({ onPick }: { onPick: (id: string) => void }) {
 function ExperienceNotes() {
   return (
     <article className="notes-article fade-in" aria-labelledby="track-title">
-      <h2 id="track-title" className="track-title" tabIndex={-1}>Experience</h2>
+      <div className="notes-head">
+        <h2 id="track-title" className="track-title" tabIndex={-1}>Experience</h2>
+        {contact.resume && (
+          <a className="text-btn" href={contact.resume} target="_blank" rel="noreferrer">
+            Resume (PDF)
+          </a>
+        )}
+      </div>
       <div className="roles">
         {experience.map((r) => (
           <section key={r.org} className="role">
@@ -376,11 +456,37 @@ function ExperienceNotes() {
           </section>
         ))}
       </div>
-      <ul className="chips" aria-label="Skills">
-        {skills.map((s) => (
-          <li key={s} className="chip">{s}</li>
-        ))}
-      </ul>
+      <section className="edu-block" aria-labelledby="edu-label">
+        <h3 id="edu-label" className="label">Education</h3>
+        <div className="role">
+          <h4 className="role-org">{education.school}</h4>
+          <p className="role-meta">
+            {education.degree} &middot; {education.location} &middot; {education.graduation}
+          </p>
+          <ul className="note-list">
+            <li>
+              <span className="plus" aria-hidden="true">+</span>
+              <span>
+                <strong>Relevant Coursework:</strong> {education.coursework.join(', ')}
+              </span>
+            </li>
+            <li>
+              <span className="plus" aria-hidden="true">+</span>
+              <span>
+                <strong>Activities &amp; Societies:</strong> {education.activities.join(', ')}
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <div className="skills-block">
+        <span className="label">Skills</span>
+        <ul className="chips" aria-label="Skills">
+          {skills.map((s) => (
+            <li key={s} className="chip">{s}</li>
+          ))}
+        </ul>
+      </div>
     </article>
   );
 }
@@ -447,6 +553,11 @@ function ContactNotes() {
         {contact.email && (
           <li>
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </li>
+        )}
+        {contact.resume && (
+          <li>
+            <a href={contact.resume} target="_blank" rel="noreferrer">Resume (PDF)</a>
           </li>
         )}
         {contact.linkedin && (
@@ -516,17 +627,32 @@ function RecordView({
   go,
 }: {
   route: Route & { record: RecordId };
-  go: (r: Route) => void;
+  go: (r: Route, opts?: { keepFocus?: boolean }) => void;
 }) {
   const [playing, setPlaying] = useState(true);
   const workRef = useRef<HTMLElement>(null);
   const scrollPending = useRef(false);
   const record = records.find((r) => r.id === route.record)!;
-  const project = projects.find((p) => p.id === route.projectId);
+  const projectIndex = projects.findIndex((p) => p.id === route.projectId);
+  const project = projectIndex >= 0 ? projects[projectIndex] : undefined;
 
   const pickProject = (id: string) => {
     scrollPending.current = true;
     go({ record: 'projects', projectId: id === route.projectId ? null : id });
+    setPlaying(true);
+  };
+
+  const prevProject =
+    projectIndex >= 0
+      ? projects[(projectIndex - 1 + projects.length) % projects.length]
+      : projects[projects.length - 1];
+  const nextProject =
+    projectIndex >= 0
+      ? projects[(projectIndex + 1) % projects.length]
+      : projects[0];
+
+  const stepProject = (targetId: string) => {
+    go({ record: 'projects', projectId: targetId }, { keepFocus: true });
     setPlaying(true);
   };
 
@@ -573,6 +699,10 @@ function RecordView({
           playing={playing}
           onToggle={() => setPlaying((p) => !p)}
           onEject={() => go(CRATE)}
+          onPrev={record.id === 'projects' ? () => stepProject(prevProject.id) : undefined}
+          onNext={record.id === 'projects' ? () => stepProject(nextProject.id) : undefined}
+          prevLabel={record.id === 'projects' ? `Previous project: ${prevProject.title}` : undefined}
+          nextLabel={record.id === 'projects' ? `Next project: ${nextProject.title}` : undefined}
         />
         <div className="glass panel notes">{notes}</div>
       </section>
@@ -585,6 +715,7 @@ function RecordView({
 
 function Footer() {
   const links = [
+    contact.resume && { href: contact.resume, label: 'RESUME' },
     contact.github && { href: contact.github, label: 'GITHUB' },
     contact.linkedin && { href: contact.linkedin, label: 'LINKEDIN' },
     contact.soundcloud && { href: contact.soundcloud, label: 'SOUNDCLOUD' },
@@ -617,9 +748,9 @@ export default function App() {
   routeRef.current = route;
   const focusPending = useRef(false);
 
-  const go = useCallback((next: Route) => {
+  const go = useCallback((next: Route, opts?: { keepFocus?: boolean }) => {
     if (routeRef.current.record !== next.record) window.scrollTo({ top: 0, behavior: 'instant' });
-    focusPending.current = true;
+    focusPending.current = !opts?.keepFocus;
     setRoute(next);
     const rec = records.find((r) => r.id === next.record);
     const proj = projects.find((p) => p.id === next.projectId);
@@ -679,6 +810,11 @@ export default function App() {
                   {r.title.toUpperCase()}
                 </a>
               ))}
+              {contact.resume && (
+                <a href={contact.resume} target="_blank" rel="noreferrer">
+                  RESUME
+                </a>
+              )}
             </nav>
           </header>
 

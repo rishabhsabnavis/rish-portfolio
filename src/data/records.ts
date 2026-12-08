@@ -58,6 +58,37 @@ export const experience: Role[] = [
   },
 ];
 
+export type Education = {
+  school: string;
+  location: string;
+  degree: string;
+  graduation: string;
+  coursework: string[];
+  activities: string[];
+};
+
+export const education: Education = {
+  school: 'The University of Texas at Dallas',
+  location: 'Dallas, Texas',
+  degree: 'B.S. Computer Science',
+  graduation: 'May 2027',
+  coursework: [
+    'Data Structures & Algorithms',
+    'Discrete Mathematics',
+    'Probability & Statistics',
+    'Systems Programming',
+    'Databases',
+    'Generative AI with Large Language Models',
+    'Agentic AI',
+    'LLM Fine Tuning & Audio Processing Integration',
+  ],
+  activities: [
+    'Association of Computer Machinery (ACM)',
+    'Artificial Intelligence Society',
+    'UTD Raftaar Dance Team (Captain)',
+  ],
+};
+
 export const skills = [
   'Python', 'TypeScript', 'Java', 'C++', 'SQL', 'Swift',
   'React', 'FastAPI', 'Next.js', 'PyTorch', 'LangGraph',

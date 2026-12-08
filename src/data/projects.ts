@@ -103,16 +103,18 @@ export const projects: Project[] = base.map(({ art, ...p }, i) => ({
   img: `/assets/discs/${art}.webp`,
 }));
 
-/** Footer links. Anything left undefined is not rendered. */
+/** Footer and quick-access links. Anything left undefined is not rendered. */
 export const contact: {
   email?: string;
   github?: string;
   linkedin?: string;
+  resume?: string;
   soundcloud?: string;
 } = {
   email: 'rishabhsabnavis@gmail.com',
   github: 'https://github.com/rishabhsabnavis',
   linkedin: 'https://www.linkedin.com/in/rishabhsabnavis/',
+  resume: '/Rishabh_Sabnavis_Resume.pdf',
 };
 
 export const PLAYER_TONES = {
