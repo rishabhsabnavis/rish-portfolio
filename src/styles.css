@@ -1,28 +1,28 @@
 :root {
-  /* Halftone Forest palette: #EEF3E4 #DFE9D0 #B8E04B #2F7A44 #16341F */
-  --paper: #eef3e4;
-  --mist: #dfe9d0;
-  --lime: #b8e04b;
-  --leaf: #2f7a44;
-  --forest: #16341f;
-  --ink: #16341f;
-  --ink-2: #1f4029;
-  --ink-3: #3b5a44;
-  --link: #2f7a44;
-  --accent: #2f7a44;
-  --glass-bg: rgba(238, 243, 228, 0.82);
+  /* Espresso and Ember palette */
+  --paper: #f5f1e7;
+  --mist: #e9e1cd;
+  --lime: #e97817;
+  --leaf: #a3440b;
+  --forest: #2e261c;
+  --ink: #2a2219;
+  --ink-2: #43382a;
+  --ink-3: #665844;
+  --link: #9c410a;
+  --accent: #9c410a;
+  --glass-bg: rgba(252, 250, 244, 0.82);
   --glass-border: rgba(255, 255, 255, 0.7);
-  --glass-shadow: 0 20px 50px rgba(22, 52, 31, 0.1);
-  --chip-border: rgba(22, 52, 31, 0.25);
-  --ctrl-bg: #16341f;
-  --ctrl-bg-hover: #2f7a44;
-  --ctrl-border: #24492e;
-  --ctrl-fg: #eef3e4;
-  --lcd-bg: #16341f;
-  --lcd-fg: #b8e04b;
-  --lcd-dim: #a7bf95;
-  --led-on: #b8e04b;
-  --led-off: rgba(47, 122, 68, 0.5);
+  --glass-shadow: 0 20px 50px rgba(58, 42, 20, 0.1);
+  --chip-border: rgba(42, 34, 25, 0.25);
+  --ctrl-bg: #2e261c;
+  --ctrl-bg-hover: #4a3e2e;
+  --ctrl-border: #473b2b;
+  --ctrl-fg: #f5f1e7;
+  --lcd-bg: #2e261c;
+  --lcd-fg: #ffa14a;
+  --lcd-dim: #c2b08c;
+  --led-on: #ffa14a;
+  --led-off: rgba(255, 161, 74, 0.3);
 
   --serif: 'Instrument Serif', Georgia, serif;
   --mono: 'Space Mono', ui-monospace, monospace;
@@ -107,7 +107,7 @@ button:focus-visible {
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
-    background: rgba(238, 243, 228, 0.94);
+    background: rgba(252, 250, 244, 0.94);
   }
 }
 
@@ -158,6 +158,17 @@ button:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* keep each project's light and dark shapes but print them in one palette color */
+.bg-wash img {
+  filter: grayscale(1);
+}
+.bg-wash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #b09a6c;
+  mix-blend-mode: screen;
 }
 .bg-wash.fade-in {
   animation-name: fadein-wash;
@@ -334,9 +345,9 @@ h2[tabindex='-1']:focus {
   background: var(--cover-bg);
   color: var(--cover-fg);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    0 -6px 18px rgba(22, 52, 31, 0.12),
-    0 20px 40px rgba(22, 52, 31, 0.28);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 -6px 18px rgba(58, 42, 20, 0.12),
+    0 20px 40px rgba(58, 42, 20, 0.28);
 }
 .sleeve-art {
   position: absolute;
@@ -367,13 +378,13 @@ h2[tabindex='-1']:focus {
 /* sleeve covers: one shared design for every record (vary per record later) */
 .sleeve {
   --cover-bg: var(--forest);
-  --cover-fg: var(--paper);
+  --cover-fg: #f3e8c8;
 }
 .sleeve-art {
   background: repeating-radial-gradient(
     circle at 72% 78%,
     transparent 0 13px,
-    rgba(184, 224, 75, 0.38) 13px 14px
+    rgba(233, 120, 23, 0.65) 13px 14px
   );
 }
 
@@ -411,8 +422,8 @@ h2[tabindex='-1']:focus {
   inset: 0;
   display: block;
   border-radius: 50%;
-  background: repeating-radial-gradient(circle, #0d1a10 0 2px, #1b2b1f 2px 3px);
-  box-shadow: 0 6px 18px rgba(22, 52, 31, 0.35);
+  background: repeating-radial-gradient(circle, #141312 0 2px, #262422 2px 3px);
+  box-shadow: 0 6px 18px rgba(58, 42, 20, 0.35);
 }
 .vinyl::after {
   content: '';
@@ -535,7 +546,7 @@ h2[tabindex='-1']:focus {
   margin: var(--space-4) 0 var(--space-5);
   border-radius: 12px;
   border: 1px solid var(--chip-border);
-  box-shadow: 0 14px 30px rgba(22, 52, 31, 0.22);
+  box-shadow: 0 14px 30px rgba(58, 42, 20, 0.22);
 }
 
 .contact-list {
@@ -580,7 +591,7 @@ h2[tabindex='-1']:focus {
 .player-card {
   border-radius: var(--radius-panel);
   padding: 20px;
-  background: rgba(238, 243, 228, 0.92);
+  background: rgba(252, 250, 244, 0.92);
 }
 .player-crop {
   position: relative;
@@ -616,12 +627,12 @@ h2[tabindex='-1']:focus {
   height: 100%;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 0 0 3px var(--ring), 0 16px 34px rgba(22, 52, 31, 0.35);
+  box-shadow: 0 0 0 3px var(--ring), 0 16px 34px rgba(58, 42, 20, 0.35);
   animation: spin 4.8s linear infinite;
 }
 .spinner--cd {
   /* the CD has its own clear rim and hub, so no ring, clamp or spindle */
-  box-shadow: 0 16px 34px rgba(22, 52, 31, 0.3);
+  box-shadow: 0 16px 34px rgba(58, 42, 20, 0.3);
 }
 .spinner--cd .clamp,
 .spinner--cd .spindle {
@@ -671,7 +682,7 @@ h2[tabindex='-1']:focus {
   width: 32%;
   height: 32%;
   border-radius: 50%;
-  background: rgba(238, 243, 228, 0.35);
+  background: rgba(252, 250, 244, 0.35);
   border: 2px solid var(--ring);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -752,6 +763,15 @@ h2[tabindex='-1']:focus {
 .ctrl:hover:not(:disabled) {
   background: var(--ctrl-bg-hover);
 }
+/* play/pause echoes the orange button on the player */
+.ctrl:first-of-type {
+  background: #e97817;
+  border-color: #c95f0c;
+  color: #2a1a0c;
+}
+.ctrl:first-of-type:hover:not(:disabled) {
+  background: #f28c34;
+}
 .ctrl:focus-visible {
   border-radius: var(--radius-ctrl);
 }
@@ -819,7 +839,7 @@ h2[tabindex='-1']:focus {
   height: 8px;
   border-radius: 50%;
   background: var(--lime);
-  box-shadow: 0 0 0 3px rgba(184, 224, 75, 0.3);
+  box-shadow: 0 0 0 3px rgba(233, 120, 23, 0.25);
 }
 .blurb {
   margin: 0;
@@ -937,8 +957,8 @@ h2[tabindex='-1']:focus {
 }
 .rack-disc {
   overflow: hidden;
-  background: #b4b7b5;
-  box-shadow: 0 14px 30px rgba(22, 52, 31, 0.28);
+  background: #bab7b3;
+  box-shadow: 0 14px 30px rgba(58, 42, 20, 0.28);
   transition: transform 0.5s var(--ease-out), opacity 0.4s;
 }
 .rack-btn:hover .rack-disc {
@@ -1253,7 +1273,7 @@ h2[tabindex='-1']:focus {
   object-fit: cover;
   border-radius: 12px;
   border: 1px solid var(--chip-border);
-  box-shadow: 0 14px 30px rgba(22, 52, 31, 0.22);
+  box-shadow: 0 14px 30px rgba(58, 42, 20, 0.22);
 }
 .booklet-photo figcaption {
   margin-top: var(--space-2);

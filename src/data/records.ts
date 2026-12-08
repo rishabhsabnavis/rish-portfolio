@@ -15,10 +15,10 @@ export type CrateRecord = {
 
 /** Front of the crate first. */
 export const records: CrateRecord[] = [
-  { id: 'projects', title: 'Projects', label: '#b8e04b' },
-  { id: 'experience', title: 'Experience', label: '#b8e04b' },
-  { id: 'personal', title: 'Personal', label: '#b8e04b' },
-  { id: 'contact', title: 'Contact', label: '#b8e04b' },
+  { id: 'projects', title: 'Projects', label: '#e97817' },
+  { id: 'experience', title: 'Experience', label: '#e97817' },
+  { id: 'personal', title: 'Personal', label: '#e97817' },
+  { id: 'contact', title: 'Contact', label: '#e97817' },
 ];
 
 export type Role = {

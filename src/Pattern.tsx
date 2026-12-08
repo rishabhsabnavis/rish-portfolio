@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Interactive "plus symbols" grid background. Faint green plus marks sit on
- * white; near the cursor they darken and grow, then fade back with a short
+ * Interactive "plus symbols" grid background. Faint plus marks sit on
+ * the page color; near the cursor they darken and grow, then fade back with a short
  * delay so the cursor leaves a soft trail.
  */
 
-const RGB = '47, 122, 68'; // #2F7A44
+const RGB = '138, 111, 69'; // #8a6f45
 const BASE_ALPHA = 0.2;
 const HOVER_ALPHA = 0.95; // at full intensity
 const ARM = 4; // half-length of each plus arm at rest, px

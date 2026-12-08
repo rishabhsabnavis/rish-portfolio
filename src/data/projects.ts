@@ -117,7 +117,7 @@ export const contact: {
 
 export const PLAYER_TONES = {
   /** Untinted: the bone player art shows its own colors. */
-  Bone: { filter: 'none', ring: '#16341f' },
+  Bone: { filter: 'none', ring: '#2a2219' },
   Forest: { filter: 'saturate(1.6) brightness(0.82) contrast(1.25)', ring: '#16341f' },
   Leaf: { filter: 'saturate(1.1) contrast(1.05)', ring: '#2b7a3a' },
   Moss: {
