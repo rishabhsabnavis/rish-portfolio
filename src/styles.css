@@ -1242,10 +1242,6 @@ h2[tabindex='-1']:focus {
 .ascii-disc.is-on {
   opacity: 1;
 }
-/* over the CD the pattern is a faint ink layer so the marker stays readable */
-.ascii-disc.is-overlay.is-on {
-  opacity: 0.8;
-}
 
 /* ---------- personal booklet (photos + captions) ---------- */
 

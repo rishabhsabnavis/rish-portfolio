@@ -565,10 +565,7 @@ function RecordView({
         <Player
           discKey={project ? project.id : record.id}
           disc={
-            <>
-              <img className="disc-img" src={CD_ART} alt="" width={800} height={800} decoding="async" />
-              <CymaticDisc id={project ? project.id : record.id} playing={playing} overlay />
-            </>
+            <img className="disc-img" src={CD_ART} alt="" width={800} height={800} decoding="async" />
           }
           readout={
             project

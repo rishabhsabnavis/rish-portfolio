@@ -3,7 +3,7 @@ import { BANDS, cellNoise, grooveFor, spectrum } from "./signal";
 import { glow, useAsciiCanvas } from "./useAsciiCanvas";
 
 /**
- * ASCII "sand" laid over the disc while it plays. Grains collect on the nodal
+ * ASCII "sand" on a green disc, used for the rack thumbnails (`still`). Grains collect on the nodal
  * lines of a Chladni pattern whose mode (n, m) is unique per disc; the
  * simulated kick shakes them loose and they resettle, and stray grains flash
  * lime on the hats. On insert the sand starts scattered and settles. When
@@ -14,8 +14,6 @@ const RAMP = " .·:-+xX08@";
 const SETTLE_S = 1.8;
 const MIST = [223, 233, 208];
 const LIME = [184, 224, 75];
-const LEAF = [47, 122, 68];
-const FOREST = [22, 52, 31];
 
 function chladni(x: number, y: number, n: number, m: number) {
   const p = Math.PI;
@@ -29,14 +27,11 @@ export default function CymaticDisc({
   id,
   playing,
   still = false,
-  overlay = false,
 }: {
   id: string;
   playing: boolean;
   /** Draw one settled frame and stay visible (the rack's thumbnails). */
   still?: boolean;
-  /** No dark backing: dark green glyphs laid over a real disc image. */
-  overlay?: boolean;
 }) {
   const groove = useMemo(() => grooveFor(id), [id]);
   const bands = useRef(new Float32Array(BANDS));
@@ -66,22 +61,13 @@ export default function CymaticDisc({
     const width = 0.03 + 0.1 * low + (1 - ease) * 0.6;
 
     ctx.clearRect(0, 0, w, h);
-    if (!overlay) {
-      const bg = ctx.createRadialGradient(
-        w / 2,
-        h / 2,
-        0,
-        w / 2,
-        h / 2,
-        size / 2,
-      );
-      bg.addColorStop(0, "#1d4429");
-      bg.addColorStop(1, "#16341f");
-      ctx.fillStyle = bg;
-      ctx.beginPath();
-      ctx.arc(w / 2, h / 2, size / 2, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    const bg = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, size / 2);
+    bg.addColorStop(0, "#1d4429");
+    bg.addColorStop(1, "#16341f");
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, size / 2, 0, Math.PI * 2);
+    ctx.fill();
 
     ctx.font = `${cell * 1.2}px "Space Mono", ui-monospace, monospace`;
     ctx.textAlign = "center";
@@ -93,7 +79,7 @@ export default function CymaticDisc({
         const u = ((c + 0.5) / cols) * 2 - 1;
         const v = ((r + 0.5) / cols) * 2 - 1;
         const rad = Math.hypot(u, v);
-        if (rad > 0.97 || (overlay && rad < 0.3)) continue;
+        if (rad > 0.97) continue;
         const sand = Math.exp(-((chladni(u, v, n, m) / width) ** 2));
         const grain = cellNoise(c, r, step) * 0.25 * high * (1 - sand);
         const val = Math.min(1, sand * (0.6 + 0.4 * low) + grain);
@@ -102,20 +88,20 @@ export default function CymaticDisc({
         if (ch === " ") continue;
         // Settled sand is mist; loose grains (mostly noise) are lime.
         const k = grain > sand * 0.5 ? 1 : 0;
-        const col = overlay ? (k ? FOREST : LEAF) : k ? LIME : MIST;
+        const col = k ? LIME : MIST;
         ctx.globalAlpha = 0.3 + 0.7 * val;
         ctx.fillStyle = `rgb(${col[0]},${col[1]},${col[2]})`;
         ctx.fillText(ch, ox + (c + 0.5) * cell, oy + (r + 0.5) * cell);
       }
     }
     ctx.globalAlpha = 1;
-    if (!overlay) glow(ctx, still ? 3 : 5, 0.7);
+    glow(ctx, still ? 3 : 5, 0.7);
   }, playing && !still);
 
   return (
     <canvas
       ref={ref}
-      className={`ascii-disc${playing || still ? " is-on" : ""}${overlay ? " is-overlay" : ""}`}
+      className={`ascii-disc${playing || still ? " is-on" : ""}`}
       aria-hidden="true"
     />
   );
