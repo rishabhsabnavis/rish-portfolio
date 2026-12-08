@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { contact, PLAYER_TONE, PLAYER_TONES, projects, type Project } from './data/projects';
 import Pattern from './Pattern';
-import CymaticDisc from './ascii/CymaticDisc';
 import { experience, personalPhotos, records, skills, type CrateRecord, type RecordId } from './data/records';
 
 /* ---------- text ---------- */
@@ -494,7 +493,6 @@ function Rack({ loadedId, onPick }: { loadedId: string | null; onPick: (id: stri
                 </span>
               ) : (
                 <span className="rack-disc">
-                  <CymaticDisc id={p.id} playing={false} still />
                   <span className="rack-sheen" />
                   <span className="rack-hole" />
                 </span>
